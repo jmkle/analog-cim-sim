@@ -92,7 +92,7 @@ ADCInfinite::ADCInfinite() : ADC() {}
 
 float ADCInfinite::convert(const float current, float scale, float offset,
                            const char *l_name) {
-    return round((current + offset) * scale);
+    return std::round((current + offset) * scale);
 }
 
 float ADCInfinite::maximum_max_current() {

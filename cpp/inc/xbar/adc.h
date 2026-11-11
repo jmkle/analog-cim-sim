@@ -23,7 +23,7 @@ enum ADCCalibMode { MAX, CALIB };
 
 /** ADC types */
 enum class ADCType {
-    INF_ADC,           // ADC with infinite resolution (ADCInfinite)
+    INF_ADC,           // No clipping, rounds to integers (ADCInfinite)
     SYM_RANGE_ADC,     // Symmetric range (around 0) (ADCSigned)
     POS_RANGE_ONLY_ADC // Positive range only (ADCUnsigned)
 };
@@ -69,7 +69,7 @@ class ADC {
         hists_; /**< Reference to singleton ADC input histograms */
 };
 
-/** Ideal ADC with infinite resolution (no clipping/quantization). */
+/** Ideal ADC without clipping, rounds to the nearest integer. */
 class ADCInfinite : public ADC {
   public:
     /** Constructor */

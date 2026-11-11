@@ -49,7 +49,8 @@ Which one is valid for a given mapping mode follows from the mapping itself and 
 i.e. an invalid combination aborts with an error message:
 mappings that accumulate a signed column current (the differential ones) require `SYM_RANGE_ADC`,
 mappings whose column current is positive-only (`I_UINT_W_OFFS`, `BNN_III`, `BNN_IV`, `BNN_V`, `TNN_IV`, `TNN_V`)
-require `POS_RANGE_ONLY_ADC`. `INF_ADC` models an ideal ADC without quantization and clipping and is always allowed.
+require `POS_RANGE_ONLY_ADC`. `INF_ADC` models an ideal ADC without clipping that rounds to the nearest integer
+and is always allowed.
 
 ## Requirements
 
