@@ -53,9 +53,9 @@ class ADC {
     /** Clip input current for given ADC ranges. */
     float clip(float current, float min_curr, float max_curr);
 
-    /** Profile ADC inputs using histograms. */
+    /** Profile ADC inputs (with offset) using histograms. */
     void profile_inputs(const std::vector<float> &in, const int32_t len,
-                        const char *l_name);
+                        float offset, const char *l_name);
 
     /** Get maximum possible current to ADC */
     virtual float maximum_max_current() = 0;
