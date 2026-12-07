@@ -99,12 +99,13 @@ float ADCInfinite::convert(const float current, float scale, float offset,
     return std::round((current + offset) * scale);
 }
 
+// Finite range for the ADC profile histogram, the ADC itself does not clip
 float ADCInfinite::maximum_max_current() {
-    return std::numeric_limits<float>::max();
+    return static_cast<float>(CFG.capacity().n) * CFG.LRS;
 }
 
 float ADCInfinite::maximum_min_current() {
-    return std::numeric_limits<float>::lowest();
+    return -static_cast<float>(CFG.capacity().n) * CFG.LRS;
 }
 
 ADCUnsigned::ADCUnsigned() : ADC() {}
