@@ -120,9 +120,6 @@ class ADCSigned : public ADCUnsigned {
     virtual ~ADCSigned() = default;
 
   protected:
-    /** Get maximum possible current to ADC */
-    virtual float maximum_max_current() override;
-
     /** Get minimum possible current to ADC */
     virtual float maximum_min_current() override;
 };

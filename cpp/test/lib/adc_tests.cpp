@@ -60,7 +60,7 @@ TEST(ADCTests, PosADCTest) {
 
     status = exe_mvm(res, vec, mat, m_matrix, n_matrix);
     ASSERT_EQ(status, 0) << "Matrix-vector multiplication failed.";
-    ASSERT_THAT(res, ::testing::ElementsAre(632, -640, 2));
+    ASSERT_THAT(res, ::testing::ElementsAre(635, -640, 0));
 }
 
 TEST(ADCTests, SymADCCalibrationTest) {

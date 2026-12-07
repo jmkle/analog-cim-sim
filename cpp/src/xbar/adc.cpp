@@ -140,7 +140,7 @@ float ADCUnsigned::convert(const float current, float scale, float offset,
 }
 
 float ADCUnsigned::maximum_max_current() {
-    return static_cast<float>(CFG.capacity().n) * CFG.LRS;
+    return static_cast<float>(CFG.capacity().n) * (CFG.LRS - CFG.HRS);
 }
 
 float ADCUnsigned::maximum_min_current() { return 0.0; }
@@ -148,10 +148,6 @@ float ADCUnsigned::maximum_min_current() { return 0.0; }
 ADCSigned::ADCSigned() : ADCUnsigned() {
     // Reduce number of steps for signed zero.
     steps_ -= 1;
-}
-
-float ADCSigned::maximum_max_current() {
-    return static_cast<float>(CFG.capacity().n) * (CFG.LRS - CFG.HRS);
 }
 
 float ADCSigned::maximum_min_current() {
